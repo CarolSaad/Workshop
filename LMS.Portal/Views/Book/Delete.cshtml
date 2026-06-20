@@ -1,0 +1,85 @@
+﻿@model BookDTO
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+@section JqueryValidation {
+    <script src="~/plugins/jquery-validation/jquery.validate.js"></script>
+    <script src="~/plugins/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">@SharedLocalizer["Delete Book"] : @Model.Title</h1>
+                    <label class="text-danger">@SharedLocalizer["Are You Sure You Want To Delete ?"]</label>
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">@SharedLocalizer["Book Card"]</a></li>
+                        <li class="breadcrumb-item active">@SharedLocalizer["Delete"]</li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <form class="form-group" asp-controller="Book" asp-action="Delete" method="post">
+
+                <div class="row">
+
+                    <div class="col-xl-12">
+                        <label class="p-2">@SharedLocalizer["Title"]</label>
+                    </div>
+                    <div class="col-xl-12">
+                        <input type="text" class="form-control" asp-for="Title" readonly />
+                    </div>
+
+                    <div class="col-xl-12">
+                        <label class="p-2">@SharedLocalizer["Author"]</label>
+                    </div>
+                    <div class="col-xl-12">
+                        <input type="text" class="form-control" asp-for="Author" readonly />
+                    </div>
+
+                    <div class="col-xl-12">
+                        <label class="p-2">@SharedLocalizer["Rate"]</label>
+                    </div>
+                    <div class="col-xl-12">
+                        <input type="text" class="form-control" asp-for="Rate" readonly />
+                    </div>
+
+                    <div class="col-xl-12">
+                        <label class="p-2">@SharedLocalizer["Category"]</label>
+                        <select asp-for="CategoryId" class="form-control" asp-items="(SelectList)ViewBag.ListOfCategories">
+                        </select>
+                    </div>
+
+                    <div class="col-xl-12">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox" class="custom-control-input m-2" id="switch1" asp-for="IsActive">
+                            <label class="custom-control-label m-2" for="switch1">@SharedLocalizer["Is Active"]</label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row justify-content-center">
+                    <input type="submit" value="@SharedLocalizer["De-Activate"]" class="btn btn-primary m-2" />
+                    <a asp-controller="Book" asp-action="Index" class="btn btn-primary m-2">@SharedLocalizer["Cancel"]</a>
+                </div>
+
+            </form>
+        </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->

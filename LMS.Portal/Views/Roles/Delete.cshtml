@@ -1,0 +1,60 @@
+﻿@model ApplicationRole
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">Delete Role : @Model.Name</h1>
+                    <label class="text-danger">Are You Sure You Want To Delete ?</label>
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Role Card</a></li>
+                        <li class="breadcrumb-item active">Delete</li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <form class="form-group" asp-controller="Roles" asp-action="Delete" method="post">
+
+                <div class="row">
+
+                    <div class="col-xl-12">
+                        <label class="p-2">Roles Name</label>
+                    </div>
+                    <div class="col-xl-12">
+                        <input type="text" class="form-control" asp-for="Name" readonly />
+                    </div>
+
+                    <div class="col-xl-12">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox" class="custom-control-input m-2" id="switch1" asp-for="IsActive">
+                            <label class="custom-control-label m-2" for="switch1">Is Active</label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row justify-content-center">
+                    <input type="submit" value="De-Activate" class="btn btn-primary m-2" />
+                    <a asp-controller="Roles" asp-action="Index" class="btn btn-primary m-2">Cancel</a>
+                </div>
+
+            </form>
+        </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->

@@ -1,0 +1,60 @@
+﻿@model ApplicationRole
+
+@{
+    ViewBag.Title = "Update";
+}
+
+@section JqueryValidation {
+    <script src="~/plugins/jquery-validation/jquery.validate.js"></script>
+    <script src="~/plugins/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">Edit Role : @Model.Name</h1>
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Role Card</a></li>
+                        <li class="breadcrumb-item active">Update</li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <form class="form-group" asp-controller="Roles" asp-action="Update" method="post">
+
+                @*TURN INTO ALERT OR SOMETHING*@
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <div class="row">
+
+                    <div class="col-xl-12">
+                        <label class="p-2">Role Name</label>
+                    </div>
+                    <div class="col-xl-12">
+                        <input type="text" class="form-control" asp-for="Name" />
+                        <span asp-validation-for="Name" class="text-danger m-1"></span>
+
+                    </div>
+                </div>
+
+                <div class="row justify-content-center">
+                    <input type="submit" value="Update" class="btn btn-primary m-3" />
+                    <a class="btn btn-warning m-3" asp-controller="Roles" asp-action="Index">Cancel</a>
+                </div>
+            </form>
+        </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->

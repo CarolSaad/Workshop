@@ -1,0 +1,113 @@
+﻿@inject IBookService _bookService
+@inject IBookCategoryService _bookCategoryService
+@inject SignInManager<ApplicationUser> _signInManager
+
+@{
+    ViewBag.Title = "Borrow";
+}
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">Borrow</h1>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Borrow</a></li>
+                        <li class="breadcrumb-item active">Borrow Card</li>
+                    </ol>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <section class="col-lg-11 connectedSortable ml-6 px-4">
+                @if (_signInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Borrow" asp-action="Create" class="btn btn-primary mb-3">Add New Borrow</a>
+                }
+
+                <div class="col-xl-12">
+                    <label class="p-2 mt-2">Category</label>
+                    <select class="form-control" id="CategorySelect">
+                        <option>--select category--</option>
+                        @foreach (var item in await _bookCategoryService.GetAllCategories())
+                        {
+                            <option value="@item.Id">@item.Name</option>
+
+                        }
+                    </select>
+                </div>
+                 
+                <div class="col-xl-12">
+                    <label class="p-2 mt-2">Book</label>
+                    <select class="form-control" id="BookSelect">
+                        <option>--select book--</option>
+                    </select>
+                </div>
+
+                <div class="col-xl-12">
+                    <label class="p-2 mt-2">User</label>
+                    <select class="form-control" id="UserSelect">
+                        <option value="">--select user--</option>
+                    </select>
+                </div>
+            </section>
+
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+<!-- /.content-wrapper --> 
+
+@section JqueryValidation {
+    <script>
+        $("#CategorySelect").change(function(){
+            $("#BookSelect").empty();
+            $("#BookSelect").append("<option>--select book--</option>")
+
+            var categoryId = $("#CategorySelect option:selected").val();
+            $.ajax({
+                type : "Post",
+                url : "/Borrow/AjexCall_GetByBookCategories",
+                data : {CatId : categoryId},
+                success : function(res){
+                    $.each(res, function(i,e){
+                        $("#BookSelect").append("<option value="+e.Id+">"+e.Title+"</option>")
+                    });
+                }
+            });
+        })
+        $("#BookSelect").change(function(){
+            $("#UserSelect").empty();
+            $("#UserSelect").append("<option>--select user for details--</option>")
+
+            var bookId = $("#BookSelect option:selected").val();
+            $.ajax({
+                type : "Post",
+                url : "/Borrow/AjexCall_GetUsersByBook",
+                data : {BookId : bookId},
+                success: function(res){
+                    $.each(res, function(i,e){
+                        $("#UserSelect").append('<option value="'+e.Id+'">'+e.UserName+'</option>');
+                    });
+                }
+            });
+        })
+    </script>
+}
+
+
+

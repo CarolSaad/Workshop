@@ -1,0 +1,49 @@
+﻿@model List<UserInRoleDTO>
+@{
+    ViewData["Title"] = "Add or Remove Users";
+}
+
+<div class="content-wrapper">
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">Add or Remove Users</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Roles</a></li>
+                        <li class="breadcrumb-item active">Role Card</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="content">
+        <div class="container-fluid">
+            <form method="post" class="form-group">
+                <div class="row justify-content-center">
+                    @for (int i = 0; i < Model.Count; i++)
+                    {
+                        <div class="col-12 mb-3">
+                            <div class="card shadow-sm p-3 mx-auto" style="max-width: 95%;">
+                                <div class="form-check d-flex align-items-center ms-2">
+                                    <input asp-for="@Model[i].IsSelected" type="checkbox" class="filled-in form-check-input me-3">
+                                    <label asp-for="@Model[i].IsSelected" class="form-check-label fw-normal fs-5">@Model[i].UserName</label>
+
+                                    <input type="hidden" asp-for="@Model[i].UserId" />
+                                    <input type="hidden" asp-for="@Model[i].UserName" />
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="text-center mt-3">
+                    <input type="submit" value="Save" class="btn btn-primary" />
+                    <a asp-controller="Roles" asp-action="Index" class="btn btn-warning me-2">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,102 @@
+﻿@inject IBookCategoryService _bookCategoryService
+@model BookDTO
+
+@{
+    ViewBag.Title = "Create";
+}
+
+@section JqueryValidation {
+    <script src="~/plugins/jquery-validation/jquery.validate.js"></script>
+    <script src="~/plugins/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">@SharedLocalizer["Create New Book"]</h1>
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">@SharedLocalizer["Book Card"]</a></li>
+                        <li class="breadcrumb-item active">@SharedLocalizer["Create"]</li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <form class="form-group" enctype="multipart/form-data" asp-controller="Book" asp-action="Create" method="post">
+
+                @*TURN INTO ALERT OR SOMETHING*@
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <div class="row">
+
+                    <div class="col-xl-12">
+                        <label class="p-2">@SharedLocalizer["Title"]</label>
+                    </div>
+                    <div class="col-xl-12">
+                        <input type="text" class="form-control" placeholder=@SharedLocalizer["Enter book name"] asp-for="Title" />
+                        <span asp-validation-for="Title" class="text-danger m-1"></span>
+
+                    </div>
+
+                    <div class="col-xl-12">
+                        <label class="p-2">@SharedLocalizer["Author"]</label>
+                    </div>
+                    <div class="col-xl-12">
+                        <input type="text" class="form-control" placeholder=@SharedLocalizer["Enter book author name"] asp-for="Author" />
+                        <span asp-validation-for="Author" class="text-danger m-1"></span>
+
+                    </div>
+
+                    <div class="col-xl-12">
+                        <label class="p-2">@SharedLocalizer["Rate"]</label>
+                    </div>
+                    <div class="col-xl-12">
+                        <input type="text" class="form-control" placeholder=@SharedLocalizer["Enter book rate"] asp-for="Rate" />
+                        <span asp-validation-for="Rate" class="text-danger m-1"></span>
+
+                    </div>
+
+                    <div class="col-xl-12">
+                        <label class="p-2">@SharedLocalizer["Category"]</label>
+                        <select asp-for="CategoryId" class="form-control">
+                            <option>--@SharedLocalizer["select category"]--</option>
+                            @foreach (var item in await _bookCategoryService.GetAllCategories())
+                            {
+                                <option value="@item.Id">@item.Name</option>
+
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-xl-12">
+                        <label class="p-2">@SharedLocalizer["Cover"]</label>
+                    </div>
+                    <div class="col-xl-12">
+                        <input type="file" class="form-control" asp-for="Image" />
+                        <span asp-validation-for="Image" class="text-danger m-1"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="row justify-content-center">
+                    <input type="submit" value="@SharedLocalizer["Save"]" class="btn btn-primary m-3" />
+                    <a class="btn btn-warning m-3" asp-controller="Book" asp-action="Index">@SharedLocalizer["Cancel"]</a>
+                </div>
+
+            </form>
+        </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
